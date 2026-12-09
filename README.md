@@ -313,3 +313,26 @@ Community contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to l
 ## License
 
 MIT — use it however you want.
+
+
+## Architecture
+
+```
+opensquad/
+├── src/main/java/com/example/opensquad/
+│   ├── controller/     # REST endpoints
+│   ├── service/        # Business logic
+│   ├── repository/     # Data access (JPA)
+│   └── model/          # Domain entities
+├── src/test/           # Unit + integration tests
+└── docker/             # Dockerfiles & compose files
+```
+
+```mermaid
+graph LR
+  Client --> API[REST Controller]
+  API --> Service[Business Service]
+  Service --> Repo[Repository]
+  Repo --> DB[(Database)]
+  DB --> Cache[(Redis Cache)]
+```
